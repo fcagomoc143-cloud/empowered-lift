@@ -1,0 +1,673 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;500;600&family=Spectral:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* High Contrast Mode Styles - 50% Enhanced Version */
+body.high-contrast-mode {
+  background: #f0f0f0 !important;
+  color: #000000 !important;
+}
+
+/* Text and backgrounds - subtle enhanced contrast */
+body.high-contrast-mode * {
+  color: #000000 !important;
+}
+
+body.high-contrast-mode .bg-white,
+body.high-contrast-mode .bg-background,
+body.high-contrast-mode .bg-card,
+body.high-contrast-mode .bg-primary-light,
+body.high-contrast-mode .bg-secondary-light,
+body.high-contrast-mode .bg-accent-light,
+body.high-contrast-mode .bg-neutral-light,
+body.high-contrast-mode .bg-neutral-lightest,
+body.high-contrast-mode .bg-neutral-medium {
+  background-color: #f0f0f0 !important;
+}
+
+/* Modestly enhanced buttons and interactive elements (50% more contrast) */
+body.high-contrast-mode .bg-primary {
+  background-color: #ffc107 !important; /* Standard amber with 50% more saturation */
+  color: #000000 !important;
+}
+
+body.high-contrast-mode .bg-secondary {
+  background-color: #0096c7 !important; /* Standard blue with 50% more saturation */
+  color: #000000 !important;
+}
+
+body.high-contrast-mode .bg-accent {
+  background-color: #e83e8c !important; /* Standard pink with 50% more saturation */
+  color: #000000 !important;
+}
+
+body.high-contrast-mode .bg-destructive {
+  background-color: #dc3545 !important; /* Standard red with 50% more saturation */
+  color: #ffffff !important;
+}
+
+body.high-contrast-mode .bg-success {
+  background-color: #28a745 !important; /* Standard green with 50% more saturation */
+  color: #000000 !important;
+}
+
+/* Moderately enhanced borders and outlines */
+body.high-contrast-mode button,
+body.high-contrast-mode a,
+body.high-contrast-mode input,
+body.high-contrast-mode select,
+body.high-contrast-mode [role="button"],
+body.high-contrast-mode .interactive {
+  border: 1px solid #333333 !important;
+}
+
+/* Moderately enhanced card and component outlines */
+body.high-contrast-mode .card,
+body.high-contrast-mode .modal,
+body.high-contrast-mode .dialog,
+body.high-contrast-mode .popover,
+body.high-contrast-mode .dropdown {
+  border: 1px solid #333333 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Custom Safety Gradient Animations */
+@keyframes pulseGradientRed {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGradientYellow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGradientGreen {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.safety-gradient-high {
+  background: linear-gradient(90deg, #fee2e2, #fecaca, #f87171, #fecaca, #fee2e2);
+  background-size: 400% 400%;
+  animation: pulseGradientRed 5s ease infinite;
+}
+
+.safety-gradient-medium {
+  background: linear-gradient(90deg, #fef3c7, #fde68a, #fbbf24, #fde68a, #fef3c7);
+  background-size: 400% 400%;
+  animation: pulseGradientYellow 5s ease infinite;
+}
+
+.safety-gradient-low {
+  background: linear-gradient(90deg, #d1fae5, #a7f3d0, #34d399, #a7f3d0, #d1fae5);
+  background-size: 400% 400%;
+  animation: pulseGradientGreen 5s ease infinite;
+}
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 240 10% 3.9%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  
+  --primary: 340 82% 89%;
+  --primary-foreground: 355 78% 20%;
+  --primary-lighter: 340 82% 94%;
+  --primary-darker: 340 82% 83%;
+  
+  --secondary: 280 60% 90%;
+  --secondary-foreground: 295 70% 20%;
+  --secondary-lighter: 280 60% 95%;
+  --secondary-darker: 280 60% 85%;
+  
+  --accent: 190 90% 90%;
+  --accent-foreground: 190 90% 20%;
+  --accent-lighter: 190 90% 95%;
+  --accent-darker: 190 90% 85%;
+  
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --neutral-lightest: 0 0% 98%;
+  --neutral-light: 0 0% 94%;
+  --neutral-medium: 0 0% 88%;
+  --neutral-dark: 0 0% 46%;
+  --neutral-darkest: 0 0% 26%;
+  
+  --success: 142 76% 44%;
+  --info: 200 100% 45%;
+  --warning: 43 96% 56%;
+  
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 340 82% 89%;
+  
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  
+  --primary: 340 82% 40%;
+  --primary-foreground: 355 78% 98%;
+  
+  --secondary: 280 60% 40%;
+  --secondary-foreground: 295 70% 98%;
+  
+  --accent: 190 90% 40%;
+  --accent-foreground: 190 90% 98%;
+  
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 340 82% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Quicksand', sans-serif;
+  }
+  
+  /* Default theme (floral) */
+  body[data-theme="floral"] {
+    background-color: #FDF2F7 !important;
+    background-image: 
+      radial-gradient(#F8BBD0 2px, transparent 2px),
+      radial-gradient(#E1BEE7 2px, transparent 2px) !important;
+    background-size: 40px 40px !important;
+    background-position: 0 0, 20px 20px !important;
+    background-attachment: fixed !important;
+    background-blend-mode: overlay !important;
+  }
+  
+  body[data-theme="floral"] .bg-primary {
+    background-color: hsl(340, 82%, 78%) !important;
+  }
+  
+  body[data-theme="floral"] .bg-secondary {
+    background-color: hsl(280, 70%, 86%) !important;
+  }
+  
+  body[data-theme="floral"] .bg-accent {
+    background-color: hsl(190, 90%, 90%) !important;
+  }
+  
+  body[data-theme="floral"] .text-primary {
+    color: hsl(340, 82%, 60%) !important;
+  }
+  
+  body[data-theme="floral"] .border-primary {
+    border-color: hsl(340, 82%, 78%) !important;
+  }
+  
+  body[data-theme="floral"] button.bg-primary:hover {
+    background-color: hsl(340, 82%, 70%) !important;
+  }
+  
+  body[data-theme="floral"] nav, 
+  body[data-theme="floral"] .shadow-soft,
+  body[data-theme="floral"] .bg-white {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(248, 187, 208, 0.15) !important;
+  }
+  
+  /* Minimal theme */
+  body[data-theme="minimal"] {
+    background-color: #F7F7F7 !important;
+    background-image: 
+      linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
+    background-position: 0 0 !important;
+    background-attachment: fixed !important;
+  }
+  
+  body[data-theme="minimal"] .bg-primary {
+    background-color: hsl(210, 17%, 50%) !important;
+  }
+  
+  body[data-theme="minimal"] .bg-secondary {
+    background-color: hsl(210, 17%, 92%) !important;
+  }
+  
+  body[data-theme="minimal"] .bg-accent {
+    background-color: hsl(210, 17%, 70%) !important;
+  }
+  
+  body[data-theme="minimal"] .text-primary {
+    color: hsl(210, 17%, 30%) !important;
+  }
+  
+  body[data-theme="minimal"] .border-primary {
+    border-color: hsl(210, 17%, 50%) !important;
+  }
+  
+  body[data-theme="minimal"] button.bg-primary:hover {
+    background-color: hsl(210, 17%, 40%) !important;
+  }
+  
+  body[data-theme="minimal"] nav, 
+  body[data-theme="minimal"] .shadow-soft,
+  body[data-theme="minimal"] .bg-white {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  }
+  
+  /* Watercolor theme */
+  body[data-theme="watercolor"] {
+    background-color: #F0F8FF !important;
+    background-image: 
+      linear-gradient(120deg, rgba(173, 216, 230, 0.4) 0%, rgba(221, 160, 221, 0.4) 100%) !important;
+    background-size: 100% 100% !important;
+    background-position: 0 0 !important;
+    background-attachment: fixed !important;
+  }
+  
+  body[data-theme="watercolor"] .bg-primary {
+    background-color: hsl(190, 70%, 75%) !important;
+  }
+  
+  body[data-theme="watercolor"] .bg-secondary {
+    background-color: hsl(300, 40%, 75%) !important;
+  }
+  
+  body[data-theme="watercolor"] .bg-accent {
+    background-color: hsl(150, 40%, 77%) !important;
+  }
+  
+  body[data-theme="watercolor"] .text-primary {
+    color: hsl(190, 70%, 45%) !important;
+  }
+  
+  body[data-theme="watercolor"] .border-primary {
+    border-color: hsl(190, 70%, 75%) !important;
+  }
+  
+  body[data-theme="watercolor"] button.bg-primary:hover {
+    background-color: hsl(190, 70%, 65%) !important;
+  }
+  
+  body[data-theme="watercolor"] nav, 
+  body[data-theme="watercolor"] .shadow-soft,
+  body[data-theme="watercolor"] .bg-white {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 4px 12px rgba(173, 216, 230, 0.2) !important;
+  }
+  
+  /* Theme-specific font styles */
+  body[data-theme="floral"] {
+    font-family: 'Quicksand', sans-serif !important;
+  }
+  
+  body[data-theme="floral"] h1, 
+  body[data-theme="floral"] h2, 
+  body[data-theme="floral"] h3, 
+  body[data-theme="floral"] h4, 
+  body[data-theme="floral"] h5, 
+  body[data-theme="floral"] h6 {
+    font-family: 'Playfair Display', serif !important;
+  }
+  
+  body[data-theme="minimal"] {
+    font-family: 'Josefin Sans', sans-serif !important;
+  }
+  
+  body[data-theme="minimal"] h1, 
+  body[data-theme="minimal"] h2, 
+  body[data-theme="minimal"] h3, 
+  body[data-theme="minimal"] h4, 
+  body[data-theme="minimal"] h5, 
+  body[data-theme="minimal"] h6 {
+    font-family: 'Josefin Sans', sans-serif !important;
+    font-weight: 600 !important;
+  }
+  
+  body[data-theme="watercolor"] {
+    font-family: 'Spectral', serif !important;
+  }
+  
+  body[data-theme="watercolor"] h1, 
+  body[data-theme="watercolor"] h2, 
+  body[data-theme="watercolor"] h3, 
+  body[data-theme="watercolor"] h4, 
+  body[data-theme="watercolor"] h5, 
+  body[data-theme="watercolor"] h6 {
+    font-family: 'Spectral', serif !important;
+    font-weight: 500 !important;
+  }
+}
+
+@layer components {
+  /* Map marker styles */
+  .custom-marker {
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .boogeyman-marker .marker-inner {
+    background-color: #e11d48;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px white;
+  }
+  
+  .goodguy-marker .marker-inner {
+    background-color: #22c55e;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px white;
+  }
+  
+  .police-marker .marker-inner {
+    background-color: #1d4ed8;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 3px white, 0 0 0 5px rgba(29, 78, 216, 0.3);
+    position: relative;
+  }
+  
+  .police-marker .marker-inner::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'%3E%3C/path%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Theme transition class */
+  .theme-transition {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* SOS button animation */
+  @keyframes sosButtonPulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+    }
+    70% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 15px rgba(255, 0, 0, 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+    }
+  }
+  
+  .sos-button-animate {
+    animation: sosButtonPulse 2s infinite;
+  }
+
+  .slider {
+    @apply appearance-none w-full h-3 rounded-full;
+    background-color: hsl(0 0% 94%); /* neutral-light */
+  }
+  
+  .slider::-webkit-slider-thumb {
+    @apply appearance-none w-7 h-7 rounded-full cursor-pointer shadow-md border-2 border-white;
+    background-color: hsl(340 82% 89%); /* primary */
+  }
+  
+  .slider::-moz-range-thumb {
+    @apply w-7 h-7 rounded-full cursor-pointer shadow-md border-2 border-white;
+    background-color: hsl(340 82% 89%); /* primary */
+  }
+  
+  .connection-dot {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  .activity-ripple {
+    display: block;
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 1.5s ease-out infinite;
+    background-color: rgba(248, 187, 208, 0.3); /* pink/primary color with opacity */
+  }
+  
+  @keyframes ripple {
+    to {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  
+  /* Activity-specific ripple effects */
+  .activity-halo-walking {
+    animation: ripple-walking 2s ease-out infinite;
+    background-color: rgba(144, 238, 144, 0.5); /* light green */
+  }
+  
+  .activity-halo-running {
+    animation: ripple-running 1.3s ease-out infinite;
+    background-color: rgba(255, 105, 180, 0.5); /* hot pink */
+  }
+  
+  .activity-halo-posture {
+    animation: ripple-posture 2.5s ease-out infinite;
+    background-color: rgba(135, 206, 250, 0.5); /* light blue */
+  }
+  
+  .activity-halo-relaxation {
+    animation: ripple-relaxation 3s ease-out infinite;
+    background-color: rgba(221, 160, 221, 0.6); /* plum - increased opacity */
+  }
+  
+  .activity-halo-default {
+    animation: ripple 1.5s ease-out infinite;
+    background-color: rgba(248, 187, 208, 0.5); /* default pink */
+  }
+  
+  @keyframes ripple-walking {
+    to {
+      transform: scale(2);
+      background-color: rgba(144, 238, 144, 0);
+    }
+  }
+  
+  @keyframes ripple-running {
+    to {
+      transform: scale(2.2);
+      background-color: rgba(255, 105, 180, 0);
+    }
+  }
+  
+  @keyframes ripple-posture {
+    to {
+      transform: scale(1.8);
+      background-color: rgba(135, 206, 250, 0);
+    }
+  }
+  
+  @keyframes ripple-relaxation {
+    from {
+      transform: scale(0.8);
+      background-color: rgba(221, 160, 221, 0.6);
+    }
+    to {
+      transform: scale(1.8);
+      background-color: rgba(221, 160, 221, 0);
+    }
+  }
+  
+  .modal {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #F0F0F0;
+    border-radius: 10px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #E1BEE7; /* secondary color */
+    border-radius: 10px;
+  }
+  
+  /* Define essential utility classes that are being used */
+  .bg-primary {
+    background-color: hsl(340 82% 89%);
+  }
+  
+  .bg-primary-light {
+    background-color: hsl(340 82% 94%);
+  }
+  
+  .bg-primary-dark {
+    background-color: hsl(340 82% 83%);
+  }
+  
+  .bg-secondary {
+    background-color: hsl(280 60% 90%);
+  }
+  
+  .bg-secondary-light {
+    background-color: hsl(280 60% 95%);
+  }
+  
+  .bg-secondary-darker {
+    background-color: hsl(280 60% 85%);
+  }
+  
+  .bg-accent {
+    background-color: hsl(190 90% 90%);
+  }
+  
+  .bg-accent-light {
+    background-color: hsl(190 90% 95%);
+  }
+  
+  .bg-neutral-light {
+    background-color: hsl(0 0% 94%);
+  }
+  
+  .bg-neutral-medium {
+    background-color: hsl(0 0% 88%);
+  }
+  
+  .bg-neutral-lightest {
+    background-color: hsl(0 0% 98%);
+  }
+  
+  .bg-destructive {
+    background-color: hsl(0 84.2% 60.2%);
+  }
+  
+  .bg-info {
+    background-color: hsl(200 100% 45%);
+  }
+  
+  .bg-success {
+    background-color: hsl(142 76% 44%);
+  }
+  
+  .bg-warning {
+    background-color: hsl(43 96% 56%);
+  }
+  
+  .text-primary {
+    color: hsl(340 82% 89%);
+  }
+  
+  .text-primary-dark {
+    color: hsl(355 78% 20%);
+  }
+  
+  .text-secondary {
+    color: hsl(280 60% 90%);
+  }
+  
+  .text-secondary-foreground {
+    color: hsl(295 70% 20%);
+  }
+  
+  .text-info {
+    color: hsl(200 100% 45%);
+  }
+  
+  .text-destructive {
+    color: hsl(0 84.2% 60.2%);
+  }
+  
+  .text-neutral-dark {
+    color: hsl(0 0% 46%);
+  }
+  
+  .text-neutral-darkest {
+    color: hsl(0 0% 26%);
+  }
+  
+  .text-white {
+    color: #ffffff;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+}

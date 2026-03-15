@@ -1,0 +1,27 @@
+Act as a Senior Full-Stack Engineer and Hardware Integration Specialist. 
+
+CONTEXT: 
+I am building "EmpowerLift," a revolutionary smart bra ecosystem that combines magnetic lift technology, thermal regulation, and a safety network called "Girls Up." I have a comprehensive UI/UX built, and now I need to implement the "Connectivity & Simulation Layer."
+
+PROJECT SPECIFICS:
+1. Hardware: Smart Bra with Magnetic Lift (0-100%), dual-cup heating/cooling, and 8+ biometric sensors.
+2. Architecture: React 18, TypeScript, Tailwind, and Vite.
+3. Physical Environment: A 40' x 8' sea can showroom with a "Merchant" side (Lifestyle) and a "Digger" side (Technical).
+
+TASK:
+Upgrade the current application to include a "Hardware Bridge" with the following features:
+
+1. WEB BLUETOOTH SERVICE: Create a 'BluetoothService.ts' that uses the Web Bluetooth API to scan for, connect to, and exchange GATT characteristics with a peripheral. Focus on 'LiftControl' and 'BiometricStream' services.
+2. HARDWARE SIMULATOR TOGGLE: Add a "Demo Mode" vs "Live Hardware Mode" switch in the settings. When in Demo Mode, use a Web Worker to generate realistic biometric "jitter" (heart rate variance, strap tension shifts).
+3. THE "DIGGER" DASHBOARD: Create a new page route (/digger-hub) designed for a large-screen kiosk in my sea can. It must show:
+   - Real-time "Oscilloscope" views of the Breast Sway and Strap Tension.
+   - A 3D representation of the magnetic intensity (use Three.js if possible).
+   - A "Girls Up" Global Alert feed.
+4. SAFETY INTERLOCK LOGIC: Implement a middleware that monitors the simulated/real data and triggers a 'SYSTEM_HALT' if temperature sensors exceed 42°C or if battery voltage becomes unstable.
+
+OUTPUT REQUIREMENTS:
+- Use TypeScript for strict type safety of all sensor data.
+- Ensure the UI remains "Premium" and follows the existing purple/gold/magenta aesthetic.
+- Include a "Mock Device" utility that allows me to test the Bluetooth pairing UI without having the physical bra yet.
+
+Let's start by scaffolding the BluetoothService and the Digger Dashboard.

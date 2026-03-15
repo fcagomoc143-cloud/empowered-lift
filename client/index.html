@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+    
+    <!-- Inline navigation bar script -->
+    <script>
+      // Create navigation bar after the React app loads
+      window.addEventListener('load', function() {
+        // Create navigation container
+        const navBar = document.createElement('div');
+        navBar.style.position = 'fixed';
+        navBar.style.bottom = '0';
+        navBar.style.left = '0';
+        navBar.style.width = '100%';
+        navBar.style.backgroundColor = 'white';
+        navBar.style.borderTop = '1px solid #e5e7eb';
+        navBar.style.boxShadow = '0 -2px 10px rgba(0,0,0,0.1)';
+        navBar.style.display = 'flex';
+        navBar.style.justifyContent = 'space-around';
+        navBar.style.alignItems = 'center';
+        navBar.style.padding = '10px 0';
+        navBar.style.zIndex = '9999';
+        
+        // Define navigation items
+        const navItems = [
+          { icon: 'home', text: 'Home', path: '/' },
+          { icon: 'stats', text: 'Stats', path: '/stats' },
+          { icon: 'goals', text: 'Goals', path: '/achievements' },
+          { icon: 'safety', text: 'Safety', path: '/girls-up', special: true },
+          { icon: 'profile', text: 'Profile', path: '/profile' }
+        ];
+        
+        // Generate SVG icons
+        const iconSvgs = {
+          home: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
+          stats: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>',
+          goals: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>',
+          safety: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="m9 12 2 2 4-4"></path></svg>',
+          profile: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
+        };
+        
+        // Create navigation items
+        navItems.forEach(item => {
+          const navItem = document.createElement('a');
+          navItem.href = item.path;
+          navItem.className = 'nav-item';
+          navItem.id = `nav-${item.icon}`;
+          navItem.style.display = 'flex';
+          navItem.style.flexDirection = 'column';
+          navItem.style.alignItems = 'center';
+          navItem.style.textDecoration = 'none';
+          navItem.style.color = (item.special && window.location.pathname.includes(item.path)) ? '#db2777' : 
+                               window.location.pathname === item.path ? '#0f766e' : '#6b7280';
+          navItem.style.fontSize = '12px';
+          
+          navItem.innerHTML = iconSvgs[item.icon] + `<span style="margin-top:4px">${item.text}</span>`;
+          
+          // Handle click events - prevent default and use React router
+          navItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.history.pushState({}, '', this.getAttribute('href'));
+            
+            // Trigger navigation in React
+            const navEvent = new PopStateEvent('popstate');
+            window.dispatchEvent(navEvent);
+            
+            // Update active styles
+            updateActiveStyles();
+          });
+          
+          navBar.appendChild(navItem);
+        });
+        
+        // Function to update active styles based on current URL
+        function updateActiveStyles() {
+          const currentPath = window.location.pathname;
+          document.querySelectorAll('.nav-item').forEach(item => {
+            const itemPath = item.getAttribute('href');
+            const isSpecial = item.id === 'nav-safety';
+            
+            if (isSpecial && currentPath.includes('/girls-up')) {
+              item.style.color = '#db2777';
+            } else if (itemPath === currentPath) {
+              item.style.color = isSpecial ? '#db2777' : '#0f766e';
+            } else {
+              item.style.color = isSpecial ? '#db2777' : '#6b7280';
+            }
+          });
+        }
+        
+        // Add margin to body
+        document.body.style.paddingBottom = '70px';
+        
+        // Add navigation to body
+        document.body.appendChild(navBar);
+        
+        // Listen for route changes
+        window.addEventListener('popstate', updateActiveStyles);
+      });
+    </script>
+  </body>
+</html>
